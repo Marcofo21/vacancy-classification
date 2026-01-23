@@ -1,0 +1,206 @@
+# ======================================================================================
+# Project metadata
+# ======================================================================================
+
+[project]
+name = "template_project"
+description = "Template for reproducible research projects in economics"
+requires-python = ">=3.11"
+dynamic = ["version"]
+keywords = [
+    "Reproducible Research",
+    "Economics",
+]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS :: MacOS X",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+]
+authors = [
+    { name = "JANE DOE", email = "janedoe@example-university.com" },
+]
+maintainers = [
+    { name = "JANE DOE", email = "janedoe@example-university.com" },
+]
+
+[project.readme]
+file = "README.md"
+content-type = "text/markdown"
+
+[project.license]
+text = "MIT"
+
+[project.urls]
+Changelog = "https://github.com/OpenSourceEconomics/econ-project-templates"
+Documentation = "https://github.com/OpenSourceEconomics/econ-project-templates"
+Github = "https://github.com/OpenSourceEconomics/econ-project-templates"
+Tracker = "https://github.com/OpenSourceEconomics/econ-project-templates/issues"
+
+# ======================================================================================
+# Build system configuration
+# ======================================================================================
+
+[build-system]
+requires = ["hatchling", "hatch_vcs"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.hooks.vcs]
+version-file = "src/template_project/_version.py"
+
+[tool.hatch.build.targets.sdist]
+exclude = ["tests"]
+only-packages = true
+
+[tool.hatch.build.targets.wheel]
+only-include = ["src"]
+sources = ["src"]
+
+[tool.hatch.version]
+source = "vcs"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+# ======================================================================================
+# Pixi configuration
+# ======================================================================================
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-64", "osx-arm64", "win-64"]
+
+[tool.pixi.dependencies]
+jupyter-book = ">=2.0"
+jupyterlab = "*"
+nodejs = "*"
+numpy = ">=2.4"
+pandas = ">=2.2"
+plotly = ">=6.5"
+pre-commit = "*"
+pygraphviz = "*"
+pytask  = "*"
+pytask-parallel = "*"
+pytest = "*"
+pytest-cov = "*"
+pytest-xdist = "*"
+python = "~=3.14.0"
+python-kaleido = ">=1.1"
+statsmodels = "*"
+ty = "*"
+
+[tool.pixi.pypi-dependencies]
+template_project = {path = ".", editable = true}
+pdbp = "*"
+tabulate = "*"
+
+[tool.pixi.tasks]
+serve-paper = {cmd = "python -m http.server -d documents/_build/html", description = "Serve the HTML paper locally at http://localhost:8000/paper.html"}
+
+[tool.pixi.feature.docs.dependencies]
+jupyter-book = ">=2.0"
+mystmd = "*"
+
+[tool.pixi.feature.docs.tasks]
+# The 'build-docs' command can be used to build the docs locally or on ReadTheDocs.
+# Jupyter Book 2.0 builds site content to _build/html by default
+# For ReadTheDocs, we build and then copy to the expected output location
+build-docs = {cmd = "./build-docs.sh", cwd = "docs_template/source"}
+check-docs-urls = {cmd = "jupyter book build --html --check-links --strict", cwd = "docs_template/source"}
+recreate-dag = {cmd = "pixi run pytask dag --rank-direction TB --output-path docs_template/source/figures/dag.svg"}
+
+
+[tool.pixi.environments]
+docs = {features = ["docs"], solve-group = "default"}
+
+
+# ======================================================================================
+# Pytask configuration
+# ======================================================================================
+
+[tool.pytask.ini_options]
+paths = ["./src/template_project", "./documents"]
+pdbcls = "pdbp:Pdb"
+
+# ======================================================================================
+# Ruff configuration
+# ======================================================================================
+
+[tool.ruff]
+target-version = "py314"
+fix = true
+
+[tool.ruff.lint]
+select = ["ALL"]
+extend-ignore = [
+    "ANN",  # Missing type annotations
+    "COM812", # Conflict with ruff-format
+    "D10",  # Missing docstrings
+    "ISC001", # Conflict with ruff-format
+    "PLR0913",  # Too many arguments in function definition
+    "RET504", # Don't force to calculate upon return
+    "S101",  # Use of `assert` detected.
+    "S301",  # pickle module is unsafe
+    "TC",  # Let type checking be optional.
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D", "PD011"]
+"task_*.py" = ["ANN", "ARG001", "S603"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+# ======================================================================================
+# ty configuration
+# ======================================================================================
+
+[tool.ty.environment]
+root = ["."]
+
+[tool.ty.src]
+include = ["src/", "tests/"]
+
+[tool.ty.rules]
+ambiguous-protocol-member = "error"
+deprecated = "error"
+division-by-zero = "error"
+ignore-comment-unknown-rule = "error"
+invalid-argument-type = "error"
+invalid-ignore-comment = "error"
+invalid-return-type = "error"
+possibly-missing-attribute = "error"
+possibly-missing-implicit-call = "error"
+possibly-missing-import = "error"
+possibly-unresolved-reference = "error"
+redundant-cast = "error"
+undefined-reveal = "error"
+unresolved-global = "error"
+unsupported-base = "error"
+unused-ignore-comment = "error"
+useless-overload-body = "error"
+
+# ======================================================================================
+# Miscellaneous tools configuration
+# ======================================================================================
+
+
+[tool.pytest.ini_options]
+addopts = "--pdbcls=pdbp:Pdb"
+filterwarnings = []
+markers = [
+    "wip: Tests that are work-in-progress.",
+    "unit: Flag for unit tests which target mainly a single function.",
+    "integration: Flag for integration tests which may comprise of multiple unit tests.",
+    "end_to_end: Flag for tests that cover the whole program.",
+]
+norecursedirs = ["docs"]
+
+
+[tool.yamlfix]
+line_length = 88
+none_representation = "null"
+preserve_quotes = true
