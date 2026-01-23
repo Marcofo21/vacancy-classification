@@ -24,7 +24,7 @@ In a first run, all targets have to be generated, of course. In later runs, a ta
 only needs to be re-generated if one of its direct **dependencies** changes. E.g. when
 we alter `documents/presentation.md` (mid-right) we need to rebuild only the
 presentation pdf file. If we alter
-`src/template_project/data_management/task_data_management_template.py` (top-right),
+`src/vacancy_classification/data_management/task_data_management_template.py` (top-right),
 however, we need to rebuild everything. Note, that the only important thing at this
 point is to understand the general idea.
 

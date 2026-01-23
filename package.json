@@ -1,5 +1,5 @@
 {
-  "name": "template_project",
+  "name": "vacancy_classification",
   "version": "0.0.1",
   "dependencies": {
     "@slidev/cli": "*",

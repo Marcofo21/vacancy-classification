@@ -4,8 +4,8 @@ import pytask
 import pytest
 from _pytask.outcomes import ExitCode
 
-from template_project import config
-from template_project.config import ROOT
+from vacancy_classification import config
+from vacancy_classification.config import ROOT
 
 
 def test_pytask_build(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
